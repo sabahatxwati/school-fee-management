@@ -13,8 +13,6 @@ class FeeStructure extends Model
 
     protected $fillable = [
         'class_name',
-        'section',
-        'term',
         'tution_fee',
         'exam_fee',
         'misc_fee',

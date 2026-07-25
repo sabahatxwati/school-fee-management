@@ -97,7 +97,7 @@
                         onblur="this.style.borderColor='#E8D5E0'; this.style.boxShadow='none';">
                     @foreach($feeStructures as $fs)
                         <option value="{{ $fs->id }}" {{ old('structure_id', $student->structure_id) == $fs->id ? 'selected' : '' }}>
-                            {{ $fs->class_name }} - Section {{ $fs->section }} ({{ $fs->term }} - Tuition: Rs. {{ number_format($fs->tution_fee, 2) }})
+                            {{ $fs->class_name }} (Tuition: Rs. {{ number_format($fs->tution_fee, 2) }})
                         </option>
                     @endforeach
                 </select>

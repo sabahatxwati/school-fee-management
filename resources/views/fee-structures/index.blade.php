@@ -20,16 +20,9 @@
         @forelse($feeStructures as $fs)
             <div class="bg-white rounded-2xl overflow-hidden flex flex-col justify-between" style="border: 1px solid #D9A99A; box-shadow: 0 2px 10px rgba(92,42,62,0.07);">
                 <div class="p-6">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex flex-wrap items-center mb-4">
                         <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold" style="background: #FBF3F5; color: #5C2A3E; border: 1px solid #C98A9E;">
                             {{ $fs->class_name }}
-                        </span>
-                        <span class="text-xs font-bold" style="color: #7A6B72;">Section {{ $fs->section }}</span>
-                    </div>
-
-                    <div class="mb-4">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded-md text-2xs font-semibold" style="background: #FBF3F5; color: #7A6B72; border: 1px solid #D9A99A;">
-                            {{ $fs->term }}
                         </span>
                     </div>
 
@@ -59,7 +52,7 @@
                 </div>
 
                 <div class="px-6 py-4 bg-gray-50 flex items-center justify-end gap-3" style="background: #FBF3F5; border-top: 1px solid #D9A99A;">
-                    <button type="button" onclick="openEditModal('{{ $fs->id }}', '{{ $fs->class_name }}', '{{ $fs->section }}', '{{ $fs->term }}', '{{ $fs->tution_fee }}', '{{ $fs->exam_fee }}', '{{ $fs->misc_fee }}')"
+                    <button type="button" onclick="openEditModal('{{ $fs->id }}', '{{ $fs->class_name }}', '{{ $fs->tution_fee }}', '{{ $fs->exam_fee }}', '{{ $fs->misc_fee }}')"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors"
                             style="color: #5C2A3E; cursor: pointer;">
                         Edit
@@ -98,7 +91,7 @@
 
         <form method="POST" action="{{ route('fee-structures.store') }}" class="p-6 space-y-4">
             @csrf
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4">
                 <div>
                     <label for="add_class_name" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Class Name</label>
                     <select name="class_name" id="add_class_name" required
@@ -108,24 +101,6 @@
                             <option value="{{ $cls }}">{{ $cls }}</option>
                         @endforeach
                     </select>
-                </div>
-                <div>
-                    <label for="add_section" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Section</label>
-                    <select name="section" id="add_section" required
-                            class="block w-full rounded-xl py-2 px-3 text-sm"
-                            style="border: 1.5px solid #D9A99A; background: #FBF3F5; color: #3A2E36;">
-                        @foreach(['A','B','C'] as $sec)
-                            <option value="{{ $sec }}">{{ $sec }}</option>
-                        @endforeach
-                    </select>
-                </div>
-            </div>
-
-            <div>
-                <label for="add_term" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Term</label>
-                <input type="text" name="term" id="add_term" placeholder="e.g. Spring 2024" required
-                       class="block w-full rounded-xl py-2 px-3 text-sm"
-                       style="border: 1.5px solid #D9A99A; background: #FBF3F5; color: #3A2E36;">
             </div>
 
             <div class="grid grid-cols-3 gap-3">
@@ -177,7 +152,7 @@
         <form id="edit-form" method="POST" action="" class="p-6 space-y-4">
             @csrf
             @method('PUT')
-            <div class="grid grid-cols-2 gap-4">
+            <div class="grid grid-cols-1 gap-4">
                 <div>
                     <label for="edit_class_name" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Class Name</label>
                     <select name="class_name" id="edit_class_name" required
@@ -188,23 +163,6 @@
                         @endforeach
                     </select>
                 </div>
-                <div>
-                    <label for="edit_section" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Section</label>
-                    <select name="section" id="edit_section" required
-                            class="block w-full rounded-xl py-2 px-3 text-sm"
-                            style="border: 1.5px solid #D9A99A; background: #FBF3F5; color: #3A2E36;">
-                        @foreach(['A','B','C'] as $sec)
-                            <option value="{{ $sec }}">{{ $sec }}</option>
-                        @endforeach
-                    </select>
-                </div>
-            </div>
-
-            <div>
-                <label for="edit_term" class="block text-xs font-bold uppercase mb-1" style="color: #7A6B72;">Term</label>
-                <input type="text" name="term" id="edit_term" required
-                       class="block w-full rounded-xl py-2 px-3 text-sm"
-                       style="border: 1.5px solid #D9A99A; background: #FBF3F5; color: #3A2E36;">
             </div>
 
             <div class="grid grid-cols-3 gap-3">
@@ -253,13 +211,11 @@
         document.getElementById('add-modal').classList.add('hidden');
     }
 
-    function openEditModal(id, className, section, term, tutionFee, examFee, miscFee) {
+    function openEditModal(id, className, tutionFee, examFee, miscFee) {
         const form = document.getElementById('edit-form');
         form.action = `/fee-structures/${id}`;
         
         document.getElementById('edit_class_name').value = className;
-        document.getElementById('edit_section').value = section;
-        document.getElementById('edit_term').value = term;
         document.getElementById('edit_tution_fee').value = parseFloat(tutionFee);
         document.getElementById('edit_exam_fee').value = parseFloat(examFee);
         document.getElementById('edit_misc_fee').value = parseFloat(miscFee);

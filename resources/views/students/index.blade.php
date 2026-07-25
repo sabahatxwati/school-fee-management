@@ -80,7 +80,7 @@
                             </td>
                             <td class="px-6 py-4">
                                 <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-semibold" style="background: #FBF3F5; color: #5C2A3E; border: 1px solid #C98A9E;">
-                                    {{ $student->feeStructure->class_name }} - {{ $student->feeStructure->section }}
+                                    {{ $student->feeStructure->class_name }}
                                 </span>
                             </td>
                             <td class="px-6 py-4 text-right">

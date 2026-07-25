@@ -84,10 +84,7 @@
                     <p class="text-2xs font-bold uppercase tracking-wider" style="color: #7A6B72;">Student Details</p>
                     <p class="font-bold text-gray-900">{{ $receipt->transaction->studentAccount->student->first_name ?? 'N/A' }} {{ $receipt->transaction->studentAccount->student->last_name ?? '' }}</p>
                     <p class="text-xs font-semibold" style="color: #7A6B72;">
-                        {{ $receipt->transaction->studentAccount->student->feeStructure->class_name ?? 'N/A' }} 
-                        @if($receipt->transaction->studentAccount->student->feeStructure->section)
-                            - Section {{ $receipt->transaction->studentAccount->student->feeStructure->section }}
-                        @endif
+                        {{ $receipt->transaction->studentAccount->student->feeStructure->class_name ?? 'N/A' }}
                     </p>
                 </div>
                 <div class="space-y-1 sm:text-right">

@@ -132,10 +132,6 @@
                         <p class="font-bold text-sm" style="color: #3A2E36;">{{ $student->feeStructure->class_name ?? '—' }}</p>
                     </div>
                     <div class="p-3 rounded-xl" style="background: #FBF3F5;">
-                        <p class="text-xs font-semibold uppercase tracking-wide mb-1" style="color: #7A6B72;">Section</p>
-                        <p class="font-bold text-sm" style="color: #3A2E36;">{{ $student->feeStructure->section ?? '—' }}</p>
-                    </div>
-                    <div class="p-3 rounded-xl" style="background: #FBF3F5;">
                         <p class="text-xs font-semibold uppercase tracking-wide mb-1" style="color: #7A6B72;">Admission Date</p>
                         <p class="font-bold text-sm" style="color: #3A2E36;">{{ $student->admission_date ? date('M d, Y', strtotime($student->admission_date)) : '—' }}</p>
                     </div>

@@ -27,8 +27,6 @@ class StoreFeeStructureRequest extends FormRequest
                 'string',
                 'in:Pre-Nursery,Nursery,Prep,Class 1,Class 2,Class 3,Class 4,Class 5,Class 6,Class 7,Class 8,Class 9,Class 10,Class 1-5,Class 6-10',
             ],
-            'section'    => ['required', 'string', 'in:A,B,C'],
-            'term'       => ['required', 'string', 'max:50'],
             'tution_fee' => ['required', 'numeric', 'min:0'],
             'exam_fee'   => ['required', 'numeric', 'min:0'],
             'misc_fee'   => ['required', 'numeric', 'min:0'],
@@ -45,9 +43,6 @@ class StoreFeeStructureRequest extends FormRequest
         return [
             'class_name.required' => 'Class name is required.',
             'class_name.in'       => 'Please select a valid class.',
-            'section.required'    => 'Section is required.',
-            'section.in'          => 'Section must be A, B, or C.',
-            'term.required'       => 'Term is required.',
             'tution_fee.required' => 'Tuition fee is required.',
             'tution_fee.numeric'  => 'Tuition fee must be a valid number.',
             'tution_fee.min'      => 'Tuition fee cannot be negative.',
